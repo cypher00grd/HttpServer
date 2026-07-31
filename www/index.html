@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HttpServer/1.0 — Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <div class="logo">⚡</div>
+            <h1>HttpServer<span class="version">/1.0</span></h1>
+            <p class="tagline">Multi-Threaded HTTP Web Server — Built from Scratch in C++</p>
+        </header>
+
+        <section class="features">
+            <h2>Features</h2>
+            <div class="grid">
+                <div class="card">
+                    <div class="card-icon">🔌</div>
+                    <h3>Raw TCP Sockets</h3>
+                    <p>Built directly on Winsock/POSIX sockets — no frameworks, no shortcuts.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🧵</div>
+                    <h3>Thread Pool</h3>
+                    <p>Fixed-size worker pool with mutex-synchronized task queue for concurrent connections.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🔄</div>
+                    <h3>HTTP/1.1 Keep-Alive</h3>
+                    <p>Persistent connections with configurable timeout and max-requests per connection.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📁</div>
+                    <h3>Static File Serving</h3>
+                    <p>Serves HTML, CSS, JS, images with automatic MIME type detection.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛣️</div>
+                    <h3>URL Routing</h3>
+                    <p>Custom route handlers for API endpoints with query parameter parsing.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Security</h3>
+                    <p>Directory traversal prevention blocks <code>../</code> path attacks.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="api-section">
+            <h2>API Endpoints</h2>
+            <div class="api-list">
+                <div class="api-item">
+                    <span class="method get">GET</span>
+                    <code>/api/status</code>
+                    <span class="desc">— Server status (JSON)</span>
+                </div>
+                <div class="api-item">
+                    <span class="method get">GET</span>
+                    <code>/api/hello?name=YourName</code>
+                    <span class="desc">— Greeting endpoint</span>
+                </div>
+                <div class="api-item">
+                    <span class="method get">GET</span>
+                    <code>/api/echo</code>
+                    <span class="desc">— Echo request details</span>
+                </div>
+            </div>
+
+            <div class="try-it">
+                <h3>Try It</h3>
+                <div class="input-group">
+                    <input type="text" id="apiUrl" value="/api/hello?name=World" placeholder="Enter API path...">
+                    <button id="sendBtn" onclick="callApi()">Send →</button>
+                </div>
+                <pre id="apiResult"><code>Click "Send" to make a request...</code></pre>
+            </div>
+        </section>
+
+        <section class="tech-section">
+            <h2>Technical Stack</h2>
+            <div class="tech-pills">
+                <span class="pill">C++17</span>
+                <span class="pill">Winsock2</span>
+                <span class="pill">RAII</span>
+                <span class="pill">Thread Pool</span>
+                <span class="pill">Move Semantics</span>
+                <span class="pill">HTTP/1.1</span>
+                <span class="pill">Keep-Alive</span>
+                <span class="pill">POSIX Sockets</span>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with ❤️ in C++ — No frameworks, no dependencies</p>
+            <p class="nav-links">
+                <a href="./">Home</a> · <a href="about.html">About</a> · <a href="/api/status">Status</a>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        const openedFromDisk = window.location.protocol === 'file:';
+
+        async function callApi() {
+            if (openedFromDisk) {
+                window.location.href = 'http://localhost:8080/';
+                return;
+            }
+
+            const url = document.getElementById('apiUrl').value;
+            const resultEl = document.getElementById('apiResult').querySelector('code');
+            const btn = document.getElementById('sendBtn');
+
+            btn.textContent = '⏳...';
+            btn.disabled = true;
+
+            try {
+                const start = performance.now();
+                const res = await fetch(url);
+                const elapsed = (performance.now() - start).toFixed(1);
+                const text = await res.text();
+
+                let display = `HTTP/1.1 ${res.status} ${res.statusText}\n`;
+                display += `Time: ${elapsed}ms\n`;
+                display += `──────────────────────────\n`;
+
+                try {
+                    display += JSON.stringify(JSON.parse(text), null, 2);
+                } catch {
+                    display += text;
+                }
+                resultEl.textContent = display;
+            } catch (err) {
+                resultEl.textContent = `Error: ${err.message}`;
+            }
+
+            btn.textContent = 'Send →';
+            btn.disabled = false;
+        }
+
+        // Allow Enter key to submit
+        document.getElementById('apiUrl').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') callApi();
+        });
+
+        if (openedFromDisk) {
+            const input = document.getElementById('apiUrl');
+            const button = document.getElementById('sendBtn');
+            const result = document.getElementById('apiResult').querySelector('code');
+
+            input.value = 'http://localhost:8080/';
+            input.disabled = true;
+            button.textContent = 'Open server →';
+            result.textContent =
+                'This page is open from disk. Start httpserver.exe, then use ' +
+                'http://localhost:8080/ so static files and API routes share ' +
+                'the same HTTP origin.';
+        }
+    </script>
+</body>
+</html>

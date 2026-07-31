@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — HttpServer/1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="hero hero-small">
+            <h1>About <span class="version">HttpServer/1.0</span></h1>
+            <p class="tagline">Architecture & Design Decisions</p>
+        </header>
+
+        <section class="about-content">
+            <h2>Architecture Overview</h2>
+            <pre class="arch-diagram"><code>
+┌─────────────────────────────────────────┐
+│              main.cpp                    │
+│         CLI Args → Server::start()       │
+└──────────────────┬──────────────────────┘
+                   │
+┌──────────────────▼──────────────────────┐
+│               Server                     │
+│  • Binds TCP socket to port              │
+│  • Accept loop → dispatch to ThreadPool  │
+└──────┬───────────────────────┬──────────┘
+       │                       │
+┌──────▼──────┐      ┌────────▼────────┐
+│  ThreadPool  │      │  Connection     │
+│  • N workers │      │  Handler        │
+│  • Task queue│      │  (Keep-Alive)   │
+│  • CondVar   │      └────────┬────────┘
+└─────────────┘               │
+                    ┌─────────▼──────────┐
+                    │   HTTP Parser       │
+                    │  • Request parsing  │
+                    │  • Response builder │
+                    └─────────┬──────────┘
+                              │
+                ┌─────────────▼──────────────┐
+                │          Router             │
+                │  • API route handlers       │
+                │  • Static file serving      │
+                │  • Path traversal guard     │
+                └─────────────────────────────┘
+            </code></pre>
+
+            <h2>Design Decisions</h2>
+
+            <div class="decision">
+                <h3>🔧 Why Windows API Threading?</h3>
+                <p>We use <code>CreateThread</code>, <code>CRITICAL_SECTION</code>, and <code>CONDITION_VARIABLE</code> 
+                   directly instead of <code>std::thread</code>. This ensures compatibility with all MinGW builds 
+                   and demonstrates deeper OS-level knowledge — exactly what embedded systems companies look for.</p>
+            </div>
+
+            <div class="decision">
+                <h3>📦 Why RAII for Sockets?</h3>
+                <p>The <code>Socket</code> class wraps raw file descriptors with automatic cleanup on destruction.
+                   Move semantics enable safe transfer of socket ownership to worker threads via 
+                   <code>release()</code> + re-wrap pattern, avoiding the <code>std::function</code> copyability constraint.</p>
+            </div>
+
+            <div class="decision">
+                <h3>🔄 Why Keep-Alive?</h3>
+                <p>HTTP/1.1 Keep-Alive reduces TCP handshake overhead for multiple requests from the same client.
+                   Our implementation manages a persistent read buffer across requests on the same connection,
+                   with configurable timeout (5s) and max requests (100) per connection.</p>
+            </div>
+
+            <div class="decision">
+                <h3>🛡️ Security: Path Traversal Prevention</h3>
+                <p>The router blocks <code>..</code> sequences and Windows drive letters in URI paths,
+                   preventing attackers from reading files outside the document root.</p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Built with ❤️ in C++ — No frameworks, no dependencies</p>
+            <p class="nav-links">
+                <a href="./">Home</a> · <a href="about.html">About</a> · <a href="/api/status">Status</a>
+            </p>
+        </footer>
+    </div>
+</body>
+</html>

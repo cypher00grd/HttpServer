@@ -1,0 +1,8 @@
+httpserver
+httpserver.exe
+unit_tests
+unit_tests.exe
+*.log
+*.err
+__pycache__/
+*.pyc

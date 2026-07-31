@@ -1,0 +1,403 @@
+/* ============================================================
+   HttpServer/1.0 — Main Stylesheet
+   Modern dark theme with gradients, cards, and micro-animations
+   ============================================================ */
+
+/* ---- Reset & Base ---- */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e0;
+    line-height: 1.7;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+/* ---- Hero Section ---- */
+.hero {
+    text-align: center;
+    padding: 60px 0 40px;
+}
+
+.hero-small {
+    padding: 40px 0 30px;
+}
+
+.logo {
+    font-size: 64px;
+    margin-bottom: 16px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.1); }
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #00d2ff, #7b2ff7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 12px;
+}
+
+.version {
+    font-weight: 300;
+    opacity: 0.7;
+}
+
+.tagline {
+    font-size: 18px;
+    color: #888;
+    font-weight: 300;
+}
+
+/* ---- Section Titles ---- */
+h2 {
+    font-size: 28px;
+    font-weight: 600;
+    margin: 48px 0 24px;
+    color: #fff;
+    position: relative;
+    padding-bottom: 12px;
+}
+
+h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #7b2ff7);
+    border-radius: 2px;
+}
+
+/* ---- Feature Cards Grid ---- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 16px;
+}
+
+.card {
+    background: linear-gradient(145deg, #13131a, #1a1a25);
+    border: 1px solid #252530;
+    border-radius: 16px;
+    padding: 28px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    border-color: #7b2ff7;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(123, 47, 247, 0.15);
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #999;
+    line-height: 1.6;
+}
+
+.card code {
+    background: #252530;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #00d2ff;
+}
+
+/* ---- API Section ---- */
+.api-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.api-item {
+    background: #13131a;
+    border: 1px solid #252530;
+    border-radius: 10px;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 14px;
+    transition: border-color 0.2s;
+}
+
+.api-item:hover {
+    border-color: #00d2ff;
+}
+
+.method {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.method.get {
+    background: rgba(0, 210, 255, 0.15);
+    color: #00d2ff;
+}
+
+.method.post {
+    background: rgba(0, 255, 136, 0.15);
+    color: #00ff88;
+}
+
+.api-item code {
+    color: #e0e0e0;
+    flex: 1;
+}
+
+.api-item .desc {
+    color: #666;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* ---- Interactive API Tester ---- */
+.try-it {
+    margin-top: 32px;
+    background: #13131a;
+    border: 1px solid #252530;
+    border-radius: 16px;
+    padding: 28px;
+}
+
+.try-it h3 {
+    font-size: 18px;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.input-group {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.input-group input {
+    flex: 1;
+    padding: 12px 16px;
+    background: #0a0a0f;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: #e0e0e0;
+    font-family: 'Consolas', monospace;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #7b2ff7;
+}
+
+.input-group button,
+.btn {
+    padding: 12px 24px;
+    background: linear-gradient(135deg, #00d2ff, #7b2ff7);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.input-group button:hover,
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 4px 20px rgba(123, 47, 247, 0.3);
+}
+
+.input-group button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.try-it pre {
+    background: #0a0a0f;
+    border: 1px solid #252530;
+    border-radius: 10px;
+    padding: 16px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 13px;
+    color: #00d2ff;
+    line-height: 1.5;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* ---- Tech Pills ---- */
+.tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.pill {
+    padding: 8px 18px;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.1), rgba(123, 47, 247, 0.1));
+    border: 1px solid rgba(123, 47, 247, 0.3);
+    border-radius: 24px;
+    font-size: 13px;
+    color: #c0c0d0;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.pill:hover {
+    border-color: #00d2ff;
+    color: #fff;
+    transform: scale(1.05);
+}
+
+/* ---- About Page ---- */
+.about-content h2 {
+    margin-top: 32px;
+}
+
+.arch-diagram {
+    background: #13131a;
+    border: 1px solid #252530;
+    border-radius: 12px;
+    padding: 24px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.4;
+    color: #00d2ff;
+}
+
+.decision {
+    background: #13131a;
+    border: 1px solid #252530;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+}
+
+.decision:hover {
+    border-color: #333;
+}
+
+.decision h3 {
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.decision p {
+    color: #999;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.decision code {
+    background: #252530;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #7b2ff7;
+}
+
+/* ---- 404 Error Page ---- */
+.error-page {
+    text-align: center;
+    padding: 100px 0;
+}
+
+.error-code {
+    font-size: 140px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff4444, #ff8800);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.error-page h1 {
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.error-page p {
+    color: #888;
+    font-size: 16px;
+    margin-bottom: 32px;
+}
+
+/* ---- Footer ---- */
+footer {
+    text-align: center;
+    margin-top: 64px;
+    padding-top: 32px;
+    border-top: 1px solid #1a1a25;
+    color: #555;
+    font-size: 14px;
+}
+
+.nav-links {
+    margin-top: 12px;
+}
+
+.nav-links a {
+    color: #7b2ff7;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #00d2ff;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 600px) {
+    .hero h1 { font-size: 32px; }
+    .logo { font-size: 48px; }
+    .grid { grid-template-columns: 1fr; }
+    .input-group { flex-direction: column; }
+    .api-item { flex-wrap: wrap; }
+    .api-item .desc { display: none; }
+}
